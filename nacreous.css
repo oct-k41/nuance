@@ -1,0 +1,342 @@
+:root {
+  --font-sans: 'Sawarabi Gothic', sans-serif;
+  --font-serif: 'Shippori Mincho B1', serif;
+  --page-bg: #12172b;
+  --page-text: #eef0f8;
+  --border-subtle: rgba(238, 240, 248, 0.14);
+}
+
+
+/* 基本設定 */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-color: var(--page-bg);
+  color: var(--page-text);
+  overflow-x: hidden;
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+
+body.is-loaded {
+  opacity: 1;
+}
+
+body.is-leaving {
+  opacity: 0;
+}
+
+
+/* ヘッダー */
+
+.word-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 36px 56px;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.back-link {
+  pointer-events: auto;
+  font-size: 14px;
+  font-weight: 500;
+  color: inherit;
+  text-decoration: none;
+  opacity: 0.75;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.back-link:hover {
+  opacity: 1;
+  transform: translateX(-3px);
+}
+
+
+/* 言語の表記 */
+
+.lang-tag {
+  display: block;
+  margin-top: 12px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.65;
+}
+
+
+/* メインビジュアル・空の背景 */
+
+.visual-stage {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 56px;
+
+  background: linear-gradient(
+    to bottom,
+    #070b19 0%,
+    #131d36 55%,
+    #26334d 88%,
+    #3c4559 100%
+  );
+
+  isolation: isolate;
+}
+
+
+/* 雲を描くCanvas */
+
+#scene-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 1;
+  cursor: default;
+
+  /* 光を重ねる */
+  mix-blend-mode: screen;
+}
+
+
+/* 地面のシルエット */
+
+.visual-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background-color: #090d16;
+  pointer-events: none;
+
+  clip-path: polygon(
+    0% 88%,
+    5% 87%,
+    10% 86.2%,
+    15% 85.7%,
+    20% 85.5%,
+    25% 85.5%,
+    30% 85.7%,
+    35% 86%,
+    40% 86.4%,
+    45% 87%,
+    50% 87.6%,
+    55% 88%,
+    60% 88.1%,
+    65% 88%,
+    70% 87.7%,
+    75% 87.3%,
+    80% 86.8%,
+    85% 86.2%,
+    90% 85.5%,
+    95% 84.8%,
+    100% 84%,
+    100% 100%,
+    0% 100%
+  );
+}
+
+
+/* Canvasの上に表示する文字 */
+
+.stage-overlay {
+  position: relative;
+  z-index: 10;
+  pointer-events: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+}
+
+
+/* タイトルと読み方 */
+
+.word-main {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.word-title {
+  font-size: clamp(36px, 5vw, 60px);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.word-phonetic {
+  margin-top: 0;
+  font-family: var(--font-serif);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  opacity: 0.7;
+}
+
+
+/* 操作方法 */
+
+.interaction-guide {
+  text-align: right;
+  font-family: var(--font-serif);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  opacity: 0.65;
+  line-height: 1.9;
+}
+
+.scroll-cue {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  opacity: 0.7;
+}
+
+
+/* 言葉の説明エリア */
+
+.editorial-section {
+  position: relative;
+  z-index: 10;
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 120px 32px 160px;
+}
+
+
+/* 言葉の意味と区切り線 */
+
+.meta-block {
+  padding-bottom: 48px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.literal-meaning {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  opacity: 0.65;
+  margin-bottom: 20px;
+}
+
+.poetic-translation {
+  font-family: var(--font-serif);
+  font-size: clamp(18px, 2.2vw, 22px);
+  line-height: 2;
+  letter-spacing: 0.06em;
+  font-weight: 400;
+}
+
+
+/* 言葉が生まれた背景 */
+
+.context-block {
+  margin-top: 64px;
+}
+
+.context-heading {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.55;
+  margin-bottom: 24px;
+}
+
+.context-body p {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  line-height: 2.3;
+  letter-spacing: 0.06em;
+  opacity: 0.88;
+  margin-bottom: 28px;
+}
+
+
+/* 次のWordへのリンク */
+
+.next-word-nav {
+  margin-top: 96px;
+  padding-top: 48px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.next-label {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.5;
+}
+
+.next-link {
+  font-size: 20px;
+  color: inherit;
+  text-decoration: none;
+  letter-spacing: -0.01em;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.next-link:hover {
+  opacity: 0.65;
+  transform: translateX(4px);
+}
+
+
+/* スマートフォン対応 */
+
+@media (max-width: 768px) {
+
+  .word-main {
+    gap: 8px 12px;
+  }
+
+  .word-header {
+    padding: 24px;
+  }
+
+  .visual-stage {
+    padding: 28px 24px;
+  }
+
+  .stage-overlay {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .interaction-guide {
+    text-align: left;
+  }
+
+  .editorial-section {
+    padding: 80px 24px 120px;
+  }
+
+}

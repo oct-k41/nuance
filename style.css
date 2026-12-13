@@ -1,0 +1,408 @@
+:root {
+  --bg-color: #ffffff;
+  --text-main: #181818;
+  --text-sub: #555555;
+  --text-muted: #888888;
+
+  --font-sans: 'Sawarabi Gothic', sans-serif;
+  --font-serif: 'Shippori Mincho B1', serif;
+
+  --container-max: 1080px;
+  --gutter-x: clamp(28px, 6vw, 64px);
+}
+
+
+/* 基本設定 */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  opacity: 1;
+  transition: opacity 0.55s ease;
+}
+
+
+/* ページ移動時のフェードアウト */
+
+body.is-leaving {
+  opacity: 0;
+}
+
+
+/* 背景のグラデーション */
+
+#ambient-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background: radial-gradient(
+    circle at 50% 45%,
+    var(--hover-color, transparent),
+    transparent 70%
+  );
+
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+
+/* Wordに合わせて背景色を変更 */
+
+body:has(.pos-1:hover) {
+  --hover-color: rgba(215, 226, 240, 0.55);
+}
+
+body:has(.pos-2:hover) {
+  --hover-color: rgba(204, 222, 235, 0.55);
+}
+
+body:has(.pos-3:hover) {
+  --hover-color: rgba(216, 232, 236, 0.65);
+}
+
+body:has(.pos-4:hover) {
+  --hover-color: rgba(226, 238, 246, 0.65);
+}
+
+body:has(.pos-5:hover) {
+  --hover-color: rgba(238, 222, 242, 0.6);
+}
+
+body:has(.pos-6:hover) {
+  --hover-color: rgba(250, 236, 218, 0.65);
+}
+
+
+/* Wordにマウスが乗ったとき背景を表示 */
+
+body:has(.word-item:hover) #ambient-bg {
+  opacity: 1;
+}
+
+
+/* ヘッダー */
+
+.site-header {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 48px var(--gutter-x) 0;
+}
+
+.logo {
+  display: inline-block;
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text-main);
+  text-decoration: none;
+  line-height: 1.2;
+}
+
+.subtitle {
+  margin-top: 8px;
+  font-family: var(--font-serif);
+  font-size: 13px;
+  color: var(--text-sub);
+  letter-spacing: 0.06em;
+}
+
+
+/* ヘッダーのメニュー */
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding-top: 6px;
+}
+
+.site-nav a {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-main);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  transition: opacity 0.3s ease;
+}
+
+.site-nav a:hover {
+  opacity: 0.5;
+}
+
+
+/* メインビジュアル */
+
+.hero-stage {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  min-height: calc(100vh - 114px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 56px var(--gutter-x);
+}
+
+
+/* Wordの配置エリア */
+
+.word-scatter {
+  position: relative;
+  width: 100%;
+  height: 380px;
+  margin: auto;
+}
+
+.word-item {
+  position: absolute;
+  text-decoration: none;
+  color: var(--text-main);
+  font-size: clamp(19px, 2vw, 22px);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  padding: 12px 16px;
+  transition: opacity 0.45s ease, transform 0.6s ease;
+}
+
+
+/* Wordの位置 */
+
+.pos-1 {
+  top: 14%;
+  left: 4%;
+}
+
+.pos-2 {
+  top: 16%;
+  left: 42%;
+}
+
+.pos-3 {
+  top: 20%;
+  left: 76%;
+}
+
+.pos-4 {
+  top: 64%;
+  left: 16%;
+}
+
+.pos-5 {
+  top: 64%;
+  left: 52%;
+}
+
+.pos-6 {
+  top: 68%;
+  left: 82%;
+}
+
+
+/* Wordを薄くする */
+
+.word-scatter:has(.word-item:hover) .word-item:not(:hover) {
+  opacity: 0.25;
+}
+
+
+/* ホバーしているWordは濃いままにする */
+
+.word-item:hover {
+  opacity: 1;
+  transform: translateY(-3px);
+}
+
+
+/* Word clickと説明文 */
+
+.stage-guide {
+  text-align: center;
+  height: 24px;
+  font-size: 12px;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+}
+
+#guide-text {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  color: var(--text-sub);
+  letter-spacing: 0.08em;
+}
+
+
+/* about */
+
+.about-section {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+
+  padding: clamp(80px, 11vw, 130px)
+           var(--gutter-x)
+           clamp(100px, 14vw, 160px);
+}
+
+.about-heading {
+  font-size: clamp(15px, 1.4vw, 16px);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  margin-bottom: clamp(22px, 3vw, 30px);
+  color: var(--text-main);
+}
+
+.about-body {
+  max-width: 55em;
+}
+
+.about-body p {
+  font-family: var(--font-serif);
+  font-size: clamp(13.5px, 1.2vw, 15px);
+  line-height: 2.25;
+  letter-spacing: 0.07em;
+  color: var(--text-sub);
+  margin-bottom: 1.8em;
+  text-wrap: pretty;
+}
+
+.about-body p:last-child {
+  margin-bottom: 0;
+}
+
+.pc-br {
+  display: inline;
+}
+
+
+/* フッター */
+
+.site-footer {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter-x) clamp(48px, 7vw, 72px);
+}
+
+.footer-inner {
+  padding-top: clamp(32px, 5vw, 48px);
+  border-top: 1px solid rgba(24, 24, 24, 0.08);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.footer-logo {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text-main);
+  text-decoration: none;
+}
+
+.footer-copy {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.footer-nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.footer-nav a {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--text-sub);
+  text-decoration: none;
+  transition: opacity 0.3s ease;
+}
+
+.footer-nav a:hover {
+  opacity: 0.5;
+}
+
+
+/* スマートフォン・タブレット対応 */
+
+@media (max-width: 768px) {
+
+  .site-header {
+    padding-top: 32px;
+  }
+
+  .site-nav {
+    gap: 20px;
+  }
+
+  .hero-stage {
+    padding-top: 36px;
+    padding-bottom: 40px;
+  }
+
+  .word-scatter {
+    height: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 44px 8px;
+    padding: 48px 0;
+  }
+
+  .word-item {
+    position: static;
+    font-size: clamp(14px, 3.8vw, 17px);
+    text-align: center;
+    padding: 10px 4px;
+  }
+
+  .stage-guide {
+    height: auto;
+    min-height: 36px;
+  }
+
+  #guide-text {
+    width: 100%;
+    white-space: normal;
+    line-height: 1.6;
+  }
+
+  .pc-br {
+    display: none;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+}

@@ -1,0 +1,356 @@
+:root {
+  --font-sans: 'Sawarabi Gothic', sans-serif;
+  --font-serif: 'Shippori Mincho B1', serif;
+  --page-bg: #f3ece2;
+  --page-text: #2c251d;
+  --border-subtle: rgba(44, 37, 29, 0.14);
+}
+
+
+/* 基本設定 */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-color: var(--page-bg);
+  color: var(--page-text);
+  overflow-x: hidden;
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+
+body.is-loaded {
+  opacity: 1;
+}
+
+body.is-leaving {
+  opacity: 0;
+}
+
+
+/* ヘッダー */
+
+.word-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 36px 56px;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.back-link {
+  pointer-events: auto;
+  font-size: 14px;
+  font-weight: 500;
+  color: inherit;
+  text-decoration: none;
+  opacity: 0.75;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.back-link:hover {
+  opacity: 1;
+  transform: translateX(-3px);
+}
+
+
+/* 言語の表記 */
+
+.lang-tag {
+  display: block;
+  margin-top: 12px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.65;
+}
+
+
+/* メインビジュアル */
+
+.visual-stage {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 56px;
+
+  /* 冬の空気を表す背景色 */
+
+  background: linear-gradient(
+    to bottom,
+    #e8eef5,
+    #f6efe6
+  );
+}
+
+
+/* 太陽の光 */
+
+.sunlight {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  width: 520px;
+  height: 520px;
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    rgba(255, 232, 185, 0.85) 10px,
+    rgba(252, 216, 162, 0.35) 52%,
+    rgba(252, 216, 162, 0) 100%
+  );
+
+  transform: translate(-50%, -50%);
+
+  animation: sunlight 5.24s ease-in-out infinite;
+
+  pointer-events: none;
+  z-index: 1;
+}
+
+
+/* 光がゆっくり大きくなったり小さくなったりする */
+
+@keyframes sunlight {
+
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  25% {
+    transform: translate(-50%, -50%) scale(1.07);
+  }
+
+  50% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  75% {
+    transform: translate(-50%, -50%) scale(0.93);
+  }
+
+}
+
+
+/* メインビジュアルの文字 */
+
+.stage-overlay {
+  position: relative;
+  z-index: 10;
+  pointer-events: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+}
+
+
+/* タイトルと読み方 */
+
+.word-main {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.word-title {
+  font-size: clamp(36px, 5vw, 60px);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.word-phonetic {
+  margin-top: 0;
+  font-family: var(--font-serif);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  opacity: 0.7;
+}
+
+
+/* 操作方法 */
+
+.interaction-guide {
+  text-align: right;
+  font-family: var(--font-serif);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  opacity: 0.65;
+  line-height: 1.9;
+}
+
+.scroll-cue {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  opacity: 0.7;
+}
+
+
+/* 言葉の説明エリア */
+
+.editorial-section {
+  position: relative;
+  z-index: 10;
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 120px 32px 160px;
+}
+
+
+/* 言葉の意味と区切り線 */
+
+.meta-block {
+  padding-bottom: 48px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.literal-meaning {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  opacity: 0.65;
+  margin-bottom: 20px;
+}
+
+.poetic-translation {
+  font-family: var(--font-serif);
+  font-size: clamp(18px, 2.2vw, 22px);
+  line-height: 2;
+  letter-spacing: 0.06em;
+  font-weight: 400;
+}
+
+
+/* 言葉が生まれた背景 */
+
+.context-block {
+  margin-top: 64px;
+}
+
+.context-heading {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.55;
+  margin-bottom: 24px;
+}
+
+.context-body p {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  line-height: 2.3;
+  letter-spacing: 0.06em;
+  opacity: 0.88;
+  margin-bottom: 28px;
+}
+
+
+/* 次のページへのリンクと区切り線 */
+
+.next-word-nav {
+  margin-top: 96px;
+  padding-top: 48px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.next-label {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.5;
+}
+
+.next-link {
+  font-size: 20px;
+  color: inherit;
+  text-decoration: none;
+  letter-spacing: -0.01em;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.next-link:hover {
+  opacity: 0.65;
+  transform: translateX(4px);
+}
+
+
+/* スマートフォン対応 */
+
+@media (max-width: 768px) {
+
+  .word-main {
+    gap: 8px 12px;
+  }
+
+  .word-header {
+    padding: 24px;
+  }
+
+  .visual-stage {
+    padding: 28px 24px;
+  }
+
+  .stage-overlay {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .interaction-guide {
+    text-align: left;
+  }
+
+  .editorial-section {
+    padding: 80px 24px 120px;
+  }
+
+}
+
+
+/* 太陽の光をぼかす */
+
+.sunlight {
+  width: 650px;
+  height: 650px;
+
+  background: radial-gradient(
+    circle,
+    rgba(255, 232, 185, 1) 0%,
+    rgba(255, 225, 170, 0.8) 30%,
+    rgba(252, 216, 162, 0.4) 60%,
+    rgba(252, 216, 162, 0) 100%
+  );
+
+  filter: blur(65px);
+}
